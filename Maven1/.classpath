@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="src" output="target/classes" path="src/main/java">
+		<attributes>
+			<attribute name="optional" value="true"/>
+			<attribute name="maven.pomderived" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry excluding="**" kind="src" output="target/classes" path="src/main/resources">
+		<attributes>
+			<attribute name="maven.pomderived" value="true"/>
+			<attribute name="optional" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="src" output="target/test-classes" path="src/test/java">
+		<attributes>
+			<attribute name="test" value="true"/>
+			<attribute name="optional" value="true"/>
+			<attribute name="maven.pomderived" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry excluding="**" kind="src" output="target/test-classes" path="src/test/resources">
+		<attributes>
+			<attribute name="test" value="true"/>
+			<attribute name="maven.pomderived" value="true"/>
+			<attribute name="optional" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-11">
+		<attributes>
+			<attribute name="module" value="true"/>
+			<attribute name="maven.pomderived" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="con" path="org.eclipse.m2e.MAVEN2_CLASSPATH_CONTAINER">
+		<attributes>
+			<attribute name="maven.pomderived" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-http-4.52.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-http-4.52.0-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-ie-driver-4.52.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-ie-driver-4.52.0-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-java-4.52.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-java-4.52.0-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-json-4.52.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-json-4.52.0-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-manager-4.52.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-manager-4.52.0-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-os-4.52.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-os-4.52.0-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-remote-driver-4.52.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-remote-driver-4.52.0-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-safari-driver-4.52.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-safari-driver-4.52.0-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-support-4.52.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-support-4.52.0-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-api-4.52.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-api-4.52.0-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-chrome-driver-4.52.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-chrome-driver-4.52.0-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-chromium-driver-4.52.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-chromium-driver-4.52.0-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-devtools-latest-4.52.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-devtools-latest-4.52.0-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-devtools-v154-4.52.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-devtools-v154-4.52.0-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-devtools-v155-4.52.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-devtools-v155-4.52.0-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-devtools-v156-4.52.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-devtools-v156-4.52.0-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-edge-driver-4.52.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-edge-driver-4.52.0-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-firefox-driver-4.52.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/selenium-firefox-driver-4.52.0-sources.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/opentelemetry-sdk-metrics-1.67.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/opentelemetry-sdk-trace-1.67.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/annotations-26.1.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/auto-service-annotations-1.1.1.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/byte-buddy-1.18.15.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/error_prone_annotations-2.5.1.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/failureaccess-1.0.3.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/guava-33.7.2-jre.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/j2objc-annotations-2.8.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/jspecify-1.0.1.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/opentelemetry-api-1.67.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/opentelemetry-common-1.67.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/opentelemetry-context-1.67.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/opentelemetry-exporter-logging-1.67.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/opentelemetry-sdk-1.67.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/opentelemetry-sdk-common-1.67.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/opentelemetry-sdk-extension-autoconfigure-1.67.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/opentelemetry-sdk-extension-autoconfigure-spi-1.67.0.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sudha/Downloads/selenium-java-4.52.0/lib/opentelemetry-sdk-logs-1.67.0.jar"/>
+	<classpathentry kind="output" path="target/classes"/>
+</classpath>
