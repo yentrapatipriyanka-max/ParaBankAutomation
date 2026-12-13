@@ -4,7 +4,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
-
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 import com.comcast.crm.object.CreatingNewOrganisationPage;
 import com.comcast.crm.object.HomePage;
@@ -15,71 +16,73 @@ import com.comcast.crm.object.OrganizationsPage;
 import GenericUtility.ExcelUtility;
 import GenericUtility.FileUtility;
 import GenericUtility.JavaUtility;
+import GenericUtility.UtilityClassObject;
 import GenericUtility.WebDriverUtility;
 
 public class CreateOrgTest {
 
-    public static void main(String[] args) throws Throwable {
+	@Test
+	public void createOrgTest() throws Throwable {
 
-        // Create Utility objects
-        FileUtility fLib = new FileUtility();
-        ExcelUtility eLib = new ExcelUtility();
-        JavaUtility jLib = new JavaUtility();
-        WebDriverUtility wLib = new WebDriverUtility();
+		// Create Utility objects
+		FileUtility fLib = new FileUtility();
+		ExcelUtility eLib = new ExcelUtility();
+		JavaUtility jLib = new JavaUtility();
+		WebDriverUtility wLib = new WebDriverUtility();
 
-        // Read test data
-        String BROWSER = fLib.getDataFromPropertiesFile("browser");
-        String URL = fLib.getDataFromPropertiesFile("url");
-        String USERNAME = fLib.getDataFromPropertiesFile("username");
-        String PASSWORD = fLib.getDataFromPropertiesFile("password");
-        String orgName = eLib.getDataFromExcel("org", 1, 2) + "_" + jLib.getRandomNumber();
+		// Read test data
+		String BROWSER = fLib.getDataFromPropertiesFile("browser");
+		String URL = fLib.getDataFromPropertiesFile("url");
+		String USERNAME = fLib.getDataFromPropertiesFile("username");
+		String PASSWORD = fLib.getDataFromPropertiesFile("password");
+		String orgName = eLib.getDataFromExcel("org", 1, 2) + "_" + jLib.getRandomNumber();
 
-        // Launch browser
-        WebDriver driver = null;
-        if (BROWSER.equalsIgnoreCase("chrome")) {
-            driver = new ChromeDriver();
-        } else if (BROWSER.equalsIgnoreCase("edge")) {
-            driver = new EdgeDriver();
-        } else if (BROWSER.equalsIgnoreCase("firefox")) {
-            driver = new FirefoxDriver();
-        }
+		// Launch browser
+		WebDriver driver;
+		if ("chrome".equalsIgnoreCase(BROWSER)) {
+			driver = new ChromeDriver();
+		} else if ("edge".equalsIgnoreCase(BROWSER)) {
+			driver = new EdgeDriver();
+		} else if ("firefox".equalsIgnoreCase(BROWSER)) {
+			driver = new FirefoxDriver();
+		} else {
+			throw new IllegalArgumentException("Unsupported browser in properties file: " + BROWSER);
+		}
+		UtilityClassObject.setDriver(driver);
 
-        driver.manage().window().maximize();
-        wLib.waitForPageToLoad(driver);
-        driver.get(URL);
+		try {
+			driver.manage().window().maximize();
+			wLib.waitForPageToLoad(driver);
+			driver.get(URL);
 
-        // --- CALLING YOUR POM CLASSES ---
+			// 1. LoginPage
+			LoginPage lp = new LoginPage(driver);
+			lp.loginToApp(USERNAME, PASSWORD);
 
-        // 1. LoginPage
-        LoginPage lp = new LoginPage(driver);
-        lp.loginToApp(USERNAME, PASSWORD);
+			// 2. HomePage
+			HomePage hp = new HomePage(driver);
+			hp.getOrgLink().click();
 
-        // 2. HomePage
-        HomePage hp = new HomePage(driver);
-        hp.getOrgLink().click();
+			// 3. OrganizationsPage
+			OrganizationsPage op = new OrganizationsPage(driver);
+			op.getCreateNewOrgBtn().click();
 
-        // 3. OrganizationsPage
-        OrganizationsPage op = new OrganizationsPage(driver);
-        op.getCreateNewOrgBtn().click();
+			// 4. CreatingNewOrganisationPage
+			CreatingNewOrganisationPage cnop = new CreatingNewOrganisationPage(driver);
+			cnop.getOrgNameEdt().sendKeys(orgName);
+			cnop.getSaveBtn().click();
 
-        // 4. CreatingNewORganizationPage
-        CreatingNewOrganisationPage cnop = new CreatingNewOrganisationPage(driver);
-        cnop.getOrgNameEdt().sendKeys(orgName);
-        cnop.getSaveBtn().click();
-        // (Or if you added a business method: cnop.createOrg(orgName);)
+			// 5. OrganizationInfoPage (Verification)
+			OrganizationInfoPage oip = new OrganizationInfoPage(driver);
+			String actOrgName = oip.getHeaderMsg().getText();
+			Assert.assertTrue(actOrgName.contains(orgName),
+					"Expected '" + orgName + "' in header, but got: " + actOrgName);
+			System.out.println(orgName + " is created ==> PASS");
 
-        // 5. OrganizationInfoPage (Verification)
-        OrganizationInfoPage oip = new OrganizationInfoPage(driver);
-        String actOrgName = oip.getHeaderMsg().getText();
-
-        if (actOrgName.contains(orgName)) {
-            System.out.println(orgName + " is created ==> PASS");
-        } else {
-            System.out.println(orgName + " is NOT created ==> FAIL");
-        }
-
-        // Logout & Close
-        hp.logout(driver);
-        driver.quit();
-    }
+			// Logout
+			hp.logout(driver);
+		} finally {
+			driver.quit();
+		}
+	}
 }

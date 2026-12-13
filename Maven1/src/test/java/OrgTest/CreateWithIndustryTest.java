@@ -6,63 +6,71 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
 import GenericUtility.ExcelUtility;
 import GenericUtility.FileUtility;
 import GenericUtility.JavaUtility;
+import GenericUtility.UtilityClassObject;
 import GenericUtility.WebDriverUtility;
 
 public class CreateWithIndustryTest {
-    public static void main(String[] args) throws Throwable {
-        FileUtility fLib = new FileUtility();
-        ExcelUtility eLib = new ExcelUtility();
-        JavaUtility jLib = new JavaUtility();
-        WebDriverUtility wLib = new WebDriverUtility();
 
-        String BROWSER = fLib.getDataFromPropertiesFile("Browser");
-        String URL = fLib.getDataFromPropertiesFile("URL");
-        String USERNAME = fLib.getDataFromPropertiesFile("username");
-        String PASSWORD = fLib.getDataFromPropertiesFile("password");
+	@Test
+	public void createWithIndustryTest() throws Throwable {
+		FileUtility fLib = new FileUtility();
+		ExcelUtility eLib = new ExcelUtility();
+		JavaUtility jLib = new JavaUtility();
+		WebDriverUtility wLib = new WebDriverUtility();
 
-        String orgName = eLib.getDataFromExcel("org", 4, 2) + jLib.getRandomNumber();
-        String industry = eLib.getDataFromExcel("org", 4, 3);
-        String type = eLib.getDataFromExcel("org", 4, 4);
+		// Match the exact key casing used in your properties file (e.g., "Browser"/"browser" and "URL"/"url")
+		String BROWSER = fLib.getDataFromPropertiesFile("Browser");
+		String URL = fLib.getDataFromPropertiesFile("URL");
+		String USERNAME = fLib.getDataFromPropertiesFile("username");
+		String PASSWORD = fLib.getDataFromPropertiesFile("password");
 
-        WebDriver driver = BROWSER.equals("chrome") ? new ChromeDriver()
-                : BROWSER.equals("firefox") ? new FirefoxDriver() : new EdgeDriver();
+		String orgName = eLib.getDataFromExcel("org", 4, 2) + jLib.getRandomNumber();
+		String industry = eLib.getDataFromExcel("org", 4, 3);
+		String type = eLib.getDataFromExcel("org", 4, 4);
 
-        wLib.waitForPageToLoad(driver);
-        driver.manage().window().maximize();
-        driver.get(URL);
+		WebDriver driver = "chrome".equalsIgnoreCase(BROWSER) ? new ChromeDriver()
+				: "firefox".equalsIgnoreCase(BROWSER) ? new FirefoxDriver() : new EdgeDriver();
+		UtilityClassObject.setDriver(driver);
 
-        // Login
-        driver.findElement(By.name("user_name")).sendKeys(USERNAME);
-        driver.findElement(By.name("user_password")).sendKeys(PASSWORD);
-        driver.findElement(By.id("submitButton")).click();
+		try {
+			wLib.waitForPageToLoad(driver);
+			driver.manage().window().maximize();
+			driver.get(URL);
 
-        // Create Organization with Industry
-        driver.findElement(By.linkText("Organizations")).click();
-        driver.findElement(By.xpath("//img[@title='Create Organization...']")).click();
-        driver.findElement(By.name("accountname")).sendKeys(orgName);
+			// Login
+			driver.findElement(By.name("user_name")).sendKeys(USERNAME);
+			driver.findElement(By.name("user_password")).sendKeys(PASSWORD);
+			driver.findElement(By.id("submitButton")).click();
 
-        WebElement indDropdown = driver.findElement(By.name("industry"));
-        wLib.select(indDropdown, industry);
+			// Create Organization with Industry
+			driver.findElement(By.linkText("Organizations")).click();
+			driver.findElement(By.xpath("//img[@title='Create Organization...']")).click();
+			driver.findElement(By.name("accountname")).sendKeys(orgName);
 
-        WebElement typeDropdown = driver.findElement(By.name("accounttype"));
-        wLib.select(typeDropdown, type);
+			WebElement indDropdown = driver.findElement(By.name("industry"));
+			wLib.select(indDropdown, industry);
 
-        driver.findElement(By.xpath("//input[@title='Save [Alt+S]']")).click();
+			WebElement typeDropdown = driver.findElement(By.name("accounttype"));
+			wLib.select(typeDropdown, type);
 
-        // Verify Industry
-        String actIndustry = driver.findElement(By.id("dtlview_Industry")).getText();
-        if (actIndustry.equals(industry)) {
-            System.out.println(industry + " is verified == PASS");
-        } else {
-            System.out.println(industry + " is not verified == FAIL");
-        }
+			driver.findElement(By.xpath("//input[@title='Save [Alt+S]']")).click();
 
-        // Logout & Close
-        wLib.mouseMoveOnElement(driver, driver.findElement(By.xpath("//img[@src='themes/softed/images/user.PNG']")));
-        driver.findElement(By.linkText("Sign Out")).click();
-        driver.quit();
-    }
+			// Verify Industry
+			String actIndustry = driver.findElement(By.id("dtlview_Industry")).getText().trim();
+			Assert.assertEquals(actIndustry, industry, "Industry value mismatch");
+			System.out.println(industry + " is verified == PASS");
+
+			// Logout
+			wLib.mouseMoveOnElement(driver, driver.findElement(By.xpath("//img[@src='themes/softed/images/user.PNG']")));
+			driver.findElement(By.linkText("Sign Out")).click();
+		} finally {
+			driver.quit();
+		}
+	}
 }
